@@ -1,7 +1,14 @@
 
 # Update deSEC IP
-Python script in docker container that checks once every 15 min if the WAN IP address changes, in which case it will send a notification to an existing telegram bot chat with the option to update a deSEC domain with the new IP address.
+Telegram bot in a docker container that keeps a deSEC domain pointing at your home IP.
 
+It checks the WAN IP every 5 minutes. When the IP changes, it asks in a Telegram chat whether to update the domain:
+
+- **Yes**: updates right away
+- **No**: leaves the domain alone until the IP changes again or the bot restarts
+- **no answer**: updates by itself after about 5 minutes, even if Telegram is unreachable
+
+It keeps retrying when the internet, Telegram or deSEC is down, for example after a power cut. The timings are constants at the top of `app/bot.py`.
 
 ## Environment Variables
 
@@ -22,7 +29,7 @@ To run this project, you will need to add the following environment variables to
 Made to work with docker compose
 
 ```bash
-  docker-compose up -d
+  docker compose up -d --build
 ```
     
 ## Documentation
