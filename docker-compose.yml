@@ -1,15 +1,15 @@
-version: "3"
-
 services:
   bot:
     container_name: telegramBot
-    build:
-      context: "./app"
-      dockerfile: Dockerfile
+    build: ./app
     environment:
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
       - DESEC_TOKEN=${DESEC_TOKEN}
       - DESEC_DOMAIN=${DESEC_DOMAIN}
-      - THERMOSTAT_IP=${THERMOSTAT_IP}
     restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
